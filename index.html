@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Cómo será mi vida si estudio…?</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1c1b19;--mut:#6b675f;--line:#e2ded3;--acc:#0f6b4f;--acc2:#e8f3ee}
+@media(prefers-color-scheme:dark){:root{--bg:#15171a;--card:#1e2125;--ink:#ecebe7;--mut:#a09c93;--line:#30343a;--acc:#5fd0a6;--acc2:#1c2f29}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:980px;margin:auto;padding:24px 16px 60px}
+h1{font-size:clamp(24px,5vw,36px);line-height:1.15;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.item{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;color:var(--ink);font-size:15px}
+.item:hover,.item:focus-visible{border-color:var(--acc);outline:none}
+.item b{display:block;margin-bottom:4px}
+.item small{color:var(--mut)}
+#det{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:22px}
+#det h2{margin:0 0 4px;font-size:26px}
+.sec{border-left:3px solid var(--acc);background:var(--acc2);padding:12px 14px;border-radius:0 10px 10px 0;margin-top:14px}
+.sec h3{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+.sec p{margin:0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin:8px 6px 0 0;color:var(--mut)}
+.back{background:none;border:0;color:var(--acc);cursor:pointer;padding:0;margin-bottom:10px;font-size:15px}
+.sec.nadie{border-left-color:var(--ink)}
+.sec.nadie h3{color:var(--ink)}
+.sec blockquote{margin:0 0 10px;padding:0}
+.sec blockquote:last-child{margin-bottom:0}
+.sec cite{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:2px}
+.badge{font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;color:var(--mut);white-space:nowrap}
+.badge.real{border-color:var(--acc);color:var(--acc)}
+.vacio{color:var(--mut)}
+.vacio a,.cta a{color:var(--acc)}
+.cta{margin:16px 0 0;font-size:14px;color:var(--mut)}
+.ikbtn{display:block;width:100%;text-align:left;background:var(--acc);color:var(--bg);border:0;border-radius:12px;padding:14px 16px;margin:0 0 18px;cursor:pointer;font-size:16px}
+.ikbtn small{display:block;opacity:.85;font-size:13px}
+#ik{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:22px}
+#ik h2{margin:0 0 4px;font-size:24px}
+.prog{height:6px;background:var(--line);border-radius:99px;margin:12px 0 16px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:12px 0}
+.opt{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;color:var(--ink);font-size:15px}
+.opt.on{border-color:var(--acc);background:var(--acc2);font-weight:600}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:8px}
+.nav button{border:1px solid var(--acc);background:var(--acc);color:var(--bg);border-radius:10px;padding:10px 16px;cursor:pointer;font-size:15px}
+.nav button.sec2{background:none;color:var(--acc)}
+.nav button:disabled{opacity:.4;cursor:default}
+.cuad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.cuad div{background:var(--acc2);border-radius:10px;padding:10px 12px;font-size:14px}
+.cuad b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}
+.rec .item{width:100%;margin-bottom:8px}
+.dims{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dims span{font-size:11px;border:1px solid var(--acc);color:var(--acc);border-radius:6px;padding:1px 6px}
+.dims span.no{border-color:var(--line);color:var(--mut);text-decoration:line-through}
+@media(max-width:520px){.cuad{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>¿Cómo será mi vida si estudio…?</h1>
+<p class="sub">Elige una carrera de Cusco y mira lo que nadie te cuenta: cómo se siente estudiarla, qué aprenderás, qué persona saldrás y cómo será tu vida.</p>
+<button class="ikbtn" id="ikgo">¿No sabes por dónde empezar? Haz el test de Ikigai<small>4 preguntas · 2 minutos · te recomendamos carreras de Cusco</small></button>
+<div id="ik" hidden></div>
+<div id="det" hidden></div>
+<input id="q" placeholder="Busca una carrera o algo que te guste (ej. animales, dibujar, números)">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</main>
+<script src="carreras.js"></script>
+<script src="testimonios.js"></script>
+<script>
+const VIDA={
+"Administración":"Oficina, reuniones y decisiones todo el día; horario de empresa, metas mensuales y equipos a tu cargo. Creces pasando de asistente a jefe o montando tu negocio.",
+"Contabilidad":"Trabajo de escritorio con Excel y sistemas contables; rutina ordenada, con picos intensos en cierres de mes y declaración anual. Empleo estable o cartera propia de clientes.",
+"Economía":"Pasas el día analizando datos y redactando informes en oficina; mucho Excel, lectura y presentaciones. Ambiente formal, en bancos, Estado o consultoras.",
+"Finanzas":"Pantallas, cifras y presión por resultados; horario de banca o empresa, vestimenta formal. Buen sueldo si te especializas.",
+"Marketing":"Días variados: campañas, redes, diseño, reuniones con clientes y medir resultados. Ambiente creativo y cambiante, con fechas de entrega ajustadas.",
+"Negocios Internacionales":"Correos y llamadas con proveedores de otros países, trámites de aduana y coordinación de envíos; usas inglés a diario y a veces viajas a ferias.",
+"Turismo":"Trato constante con visitantes, a menudo en inglés; horarios irregulares, fines de semana y feriados trabajados, temporadas altas intensas. Mucho movimiento y poco escritorio.",
+"Medicina Humana":"Guardias de 12–24 h, hospital, pacientes y decisiones de alta responsabilidad. Estudias toda la vida (7 años + especialidad); alto prestigio y sueldo, poco tiempo libre al inicio.",
+"Enfermería":"Turnos rotativos (día/noche) en hospital, de pie y en contacto directo con pacientes. Trabajo exigente física y emocionalmente, con empleo casi asegurado.",
+"Odontología / Estomatología":"Atiendes pacientes en consultorio con trabajo manual fino, sentado largas horas. Puedes fijar tu propio horario si tienes consultorio, pero requiere invertir en equipos.",
+"Obstetricia":"Controles prenatales y partos en hospitales o postas, con guardias nocturnas. Muchas plazas están en zonas rurales al empezar.",
+"Psicología":"Sesiones de escucha con pacientes, evaluaciones e informes; o selección de personal en empresas. Horario regular; carga emocional alta. Conviene especializarse.",
+"Farmacia y Bioquímica":"Laboratorio o farmacia: bata blanca, análisis, control de medicamentos y atención al público. Turnos fijos y rutina técnica y precisa.",
+"Tecnología Médica":"Atiendes pacientes con equipos (rayos X, laboratorio) o haces terapias de rehabilitación con tus manos. Turnos en clínicas u hospitales; trabajo técnico y práctico.",
+"Nutrición y Dietética":"Consultas personalizadas, planes de dieta y seguimiento; o supervisión de comedores y alimentos. Horario flexible si trabajas independiente.",
+"Medicina Veterinaria":"Clínica con mascotas (consultas, cirugías, emergencias) o campo con ganado, madrugando y viajando a granjas. Trabajo físico y sin horario fijo en urgencias.",
+"Arquitectura":"Largas horas diseñando en computadora, visitas a obra y reuniones con clientes. Amanecidas frecuentes en entregas; ingresos variables por proyecto.",
+"Arquitectura y Diseño de Interiores":"Diseñas ambientes, eliges materiales y muebles, visitas tiendas y obras. Trato cercano con clientes; trabajo por proyectos, muchas veces independiente.",
+"Ingeniería Civil":"Casco y botas en obra, o planos y cálculos en oficina. Jornadas largas, a veces fuera de la ciudad por meses; buena paga y mucha responsabilidad.",
+"Ingeniería de Sistemas / Informática":"Frente a la computadora programando o resolviendo problemas; posibilidad de trabajo remoto y para empresas del extranjero. Debes actualizarte constantemente.",
+"Ingeniería Industrial":"Mitad planta, mitad oficina: mides procesos, reduces costos y coordinas equipos. Horario de empresa; encajas en casi cualquier rubro.",
+"Ingeniería Ambiental":"Salidas a campo para tomar muestras e inspeccionar, más informes técnicos en oficina. Frecuente en minas y proyectos lejos de la ciudad.",
+"Ingeniería Mecatrónica":"Diseñas, programas y reparas máquinas automáticas en plantas industriales. Trabajo técnico con las manos y la computadora; suele implicar mudarse a ciudades industriales o minas.",
+"Ingeniería Eléctrica":"Supervisas redes, subestaciones y centrales; campo y oficina. Trabajo con riesgo controlado y normas estrictas; a menudo por turnos o fuera de la ciudad.",
+"Ingeniería Electrónica":"Laboratorio, instalación y mantenimiento de equipos y redes de telecomunicaciones. Mezcla de escritorio y trabajo técnico en sitio.",
+"Ingeniería Mecánica":"Taller y planta: mantienes y diseñas maquinaria pesada. Muy ligado a minería, con régimen de campamento (ej. 14 días trabajo × 7 descanso).",
+"Ingeniería Química":"Controlas procesos en plantas industriales, con turnos y normas de seguridad. Trabajo en laboratorio y sala de control; normalmente fuera de Cusco ciudad.",
+"Ingeniería Petroquímica":"Plantas de gas en la selva o la costa, en régimen de campamento por semanas. Sueldos altos, vida alejada de casa por periodos.",
+"Ingeniería Agroindustrial":"Planta de alimentos: supervisas producción, calidad e higiene. Turnos de fábrica; buena base para lanzar tus propios productos.",
+"Ingeniería Geológica":"Semanas en campo caminando cerros, tomando muestras y mapeando; luego informes en oficina. Vida entre campamento y ciudad, bien pagada.",
+"Ingeniería de Minas":"Vives por turnos en campamento minero (ej. 14×7) a gran altura, dirigiendo operaciones y personal. Sueldos entre los más altos; lejos de la familia por temporadas.",
+"Ingeniería Metalúrgica":"Planta concentradora o fundición, en turnos y con régimen minero. Trabajo técnico de control de procesos y laboratorio.",
+"Agronomía":"Madrugas y pasas el día en el campo revisando cultivos, riego y plagas. Vida rural o viajes constantes; ritmo marcado por las cosechas.",
+"Agronomía Tropical":"Vives y trabajas en la selva alta entre cafetales y cacaotales, asesorando a productores. Clima cálido, mucha caminata y trato con agricultores.",
+"Zootecnia":"Granjas y establos: alimentación, reproducción y sanidad de animales. Empiezas temprano, trabajo físico y vida mayormente rural.",
+"Ingeniería Forestal":"Largas salidas al bosque o selva para inventarios y control; luego informes. Vida en zonas alejadas, mucho contacto con naturaleza y comunidades.",
+"Ingeniería Agropecuaria":"Administras un fundo: cultivos, animales, personal y ventas. Vida de campo, con mucha autonomía si el negocio es tuyo.",
+"Biología":"Laboratorio con microscopio o expediciones de campo, más redacción de informes y artículos. Suele requerir posgrado; ingresos modestos al inicio.",
+"Química":"Bata y laboratorio: análisis de muestras, control de calidad e investigación. Rutina precisa y metódica.",
+"Física":"Investigación, clases en universidad y programación. Camino académico largo (maestría, doctorado), a menudo en el extranjero.",
+"Matemática":"Enseñas, investigas o analizas datos para empresas. Trabajo mental y silencioso, de escritorio.",
+"Derecho":"Lees y redactas documentos todo el día, asistes a audiencias y negocias. Traje formal, plazos estrictos y mucha competencia; puedes abrir tu estudio.",
+"Ciencias de la Comunicación":"Días sin rutina: coberturas, grabaciones, edición y redes. Horarios irregulares y entregas urgentes; trabajo dinámico y visible.",
+"Educación":"Aula con 25–35 estudiantes, preparar clases y corregir en casa. Horario escolar, vacaciones largas y estabilidad si eres nombrado; sueldo moderado.",
+"Antropología":"Viajas a comunidades, entrevistas a la gente y escribes informes. Mucho trabajo de campo en zonas rurales, a menudo para minas u ONG.",
+"Arqueología":"Temporadas de excavación al aire libre con brocha y cuaderno, luego gabinete y reportes. Trabajo por proyectos; en Cusco hay demanda constante.",
+"Historia":"Archivos, bibliotecas, lectura y escritura. Vida tranquila y académica; la mayoría combina investigación con docencia."
+};
+const $=s=>document.querySelector(s),C=DATA.carreras,U=DATA.universidades;
+let area="Todas";
+const areas=["Todas",...new Set(C.map(c=>c.area))];
+function chips(){$("#chips").innerHTML=areas.map(a=>`<button class="chip ${a===area?"on":""}" data-a="${a}">${a}</button>`).join("")}
+function grid(){
+  const q=$("#q").value.trim().toLowerCase();
+  const l=C.filter(c=>(area==="Todas"||c.area===area)&&(!q||(c.n+" "+c.gustos.join(" ")+" "+c.aprendes).toLowerCase().includes(q)));
+  $("#grid").innerHTML=l.map(c=>`<button class="item" data-i="${C.indexOf(c)}"><b>${c.n}</b><small>${c.u.join(" · ")}</small></button>`).join("")||"<p>Sin resultados.</p>";
+}
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const T=typeof TESTI==="object"?TESTI:{},FORM=typeof FORM_URL==="string"?FORM_URL:"";
+const pide=FORM?` <a href="${esc(FORM)}" target="_blank" rel="noopener">Cuéntanos tu experiencia</a>.`:"";
+// Una parte de la ficha: testimonios reales si hay; si no, el resumen general; si no, aviso de que falta.
+function parte(titulo,campo,voces,general,cls){
+  const v=voces.filter(x=>x[campo]);
+  let cuerpo,badge;
+  if(v.length){badge=`<span class="badge real">Testimonio real</span>`;
+    cuerpo=v.map(x=>`<blockquote>“${esc(x[campo])}”<cite>— ${esc(x.quien||"Anónimo")}</cite></blockquote>`).join("")}
+  else if(general){badge=`<span class="badge">Resumen general</span>`;cuerpo=`<p>${general}</p>`}
+  else{badge="";cuerpo=`<p class="vacio">Aún no tenemos un testimonio. ¿Estudias o egresaste de esta carrera?${pide}</p>`}
+  return `<div class="sec ${cls||""}"><h3>${titulo}${badge}</h3>${cuerpo}</div>`;
+}
+function show(i){
+  const c=C[i],d=$("#det"),v=T[c.n]||[];
+  d.innerHTML=`<button class="back">← Ver todas</button><h2>${c.n}</h2><small>${c.area}</small>
+  ${parte("1. Cómo se siente estudiarla","estudiar",v)}
+  ${parte("2. Qué aprendes de verdad","aprendes",v,c.aprendes)}
+  ${parte("3. Qué persona sales","persona",v)}
+  ${parte("Lo que nadie te dice","nadie",v,"","nadie")}
+  ${parte("4. Qué hacer al egresar","egresar",v,c.seras)}
+  ${parte("5. Tu vida a los 5–10 años","vida",v,VIDA[c.n])}
+  ${v.some(x=>x.trabajo)?parte("¿Hay trabajo en Cusco?","trabajo",v):""}
+  <div class="sec"><h3>Te va si te gusta</h3><p>${c.gustos.join(", ")}</p></div>
+  <div>${c.u.map(u=>`<span class="tag">${U[u]}</span>`).join("")}</div>
+  ${FORM&&v.length?`<p class="cta">¿Estudias o egresaste de esta carrera?${pide}</p>`:""}`;
+  d.hidden=false;d.scrollIntoView({behavior:"smooth"});
+}
+$("#chips").onclick=e=>{if(e.target.dataset.a){area=e.target.dataset.a;chips();grid()}};
+$("#grid").onclick=e=>{const b=e.target.closest(".item");if(b)show(+b.dataset.i)};
+$("#det").onclick=e=>{if(e.target.classList.contains("back"))$("#det").hidden=true};
+$("#q").oninput=grid;
+chips();grid();
+
+// ===== Test de Ikigai =====
+// Cada opción suma puntos a carreras (nombres exactos de carreras_cusco.json). Orientativo, no oficial.
+const K={ADM:"Administración",CON:"Contabilidad",ECO:"Economía",FIN:"Finanzas",MKT:"Marketing",NI:"Negocios Internacionales",TUR:"Turismo",
+MED:"Medicina Humana",ENF:"Enfermería",ODO:"Odontología / Estomatología",OBS:"Obstetricia",PSI:"Psicología",FAR:"Farmacia y Bioquímica",TM:"Tecnología Médica",NUT:"Nutrición y Dietética",VET:"Medicina Veterinaria",
+ARQ:"Arquitectura",INT:"Arquitectura y Diseño de Interiores",CIV:"Ingeniería Civil",SIS:"Ingeniería de Sistemas / Informática",IND:"Ingeniería Industrial",AMB:"Ingeniería Ambiental",MTR:"Ingeniería Mecatrónica",ELE:"Ingeniería Eléctrica",ETR:"Ingeniería Electrónica",MEC:"Ingeniería Mecánica",IQ:"Ingeniería Química",PET:"Ingeniería Petroquímica",AGI:"Ingeniería Agroindustrial",GEO:"Ingeniería Geológica",MIN:"Ingeniería de Minas",MET:"Ingeniería Metalúrgica",
+AGR:"Agronomía",AGT:"Agronomía Tropical",ZOO:"Zootecnia",FOR:"Ingeniería Forestal",AGP:"Ingeniería Agropecuaria",
+BIO:"Biología",QUI:"Química",FIS:"Física",MAT:"Matemática",DER:"Derecho",COM:"Ciencias de la Comunicación",EDU:"Educación",ANT:"Antropología",ARQE:"Arqueología",HIS:"Historia"};
+const IK=[
+{k:"ama",t:"Lo que amas",p:"¿Qué te encanta hacer, aunque nadie te lo pida?",o:[
+ ["Ayudar y cuidar a otras personas","MED ENF OBS PSI NUT TM EDU ODO"],
+ ["Dibujar, diseñar o crear cosas bonitas","ARQ INT MKT COM"],
+ ["Computadoras, robots o armar aparatos","SIS MTR ETR ELE MEC"],
+ ["Estar con animales, plantas o en la naturaleza","VET ZOO AGR AGT FOR BIO AMB AGP GEO"],
+ ["Números, dinero y negocios","CON FIN ECO ADM IND"],
+ ["Leer, escribir y debatir ideas","DER HIS COM ANT"],
+ ["Hacer experimentos y saber cómo funcionan las cosas","QUI FAR BIO FIS IQ MET"],
+ ["Conocer culturas, viajar e idiomas","TUR NI ANT ARQE HIS"],
+ ["Ver cómo se construyen cosas grandes","CIV MIN ARQ MEC PET"]]},
+{k:"bueno",t:"En lo que eres bueno",p:"¿En qué te va bien o te sale fácil?",o:[
+ ["Matemática y lógica","MAT FIS SIS CIV ELE ECO IND MIN MEC"],
+ ["Biología y química","MED BIO QUI FAR IQ VET AGI MET PET"],
+ ["Hablar en público y convencer","DER COM MKT NI TUR ADM"],
+ ["Escuchar y entender a los demás","PSI EDU ENF ANT OBS"],
+ ["Trabajos manuales y de precisión","ODO TM MTR ETR ARQE MEC"],
+ ["Organizar y planificar","ADM IND CON AGP"],
+ ["Imaginar y proponer ideas nuevas","ARQ INT MKT COM"],
+ ["Aguantar caminatas y trabajo al aire libre","GEO MIN AGR FOR ZOO ARQE CIV AGT"],
+ ["Leer y memorizar mucho","MED DER HIS FAR"]]},
+{k:"mundo",t:"Lo que el mundo necesita",p:"¿Qué problema de Cusco o del Perú te gustaría resolver?",o:[
+ ["La salud de las personas","MED ENF OBS ODO NUT TM FAR PSI"],
+ ["La contaminación y el cuidado del ambiente","AMB FOR BIO AGR GEO"],
+ ["El campo y la comida","AGR AGT ZOO AGP AGI VET"],
+ ["La educación y las oportunidades de los jóvenes","EDU PSI COM"],
+ ["La justicia y los derechos de la gente","DER ANT COM"],
+ ["Pistas, agua, casas y energía","CIV ARQ ELE MEC PET MIN"],
+ ["Proteger la cultura y el patrimonio","ARQE HIS ANT TUR"],
+ ["Que haya más empleo y empresas","ADM ECO CON FIN IND NI MKT"],
+ ["Tecnología e innovación","SIS MTR ETR FIS MAT"]]},
+{k:"paga",t:"Por lo que te pagarían",p:"¿Cómo te gustaría que sea tu trabajo?",o:[
+ ["Ganar bien aunque viva lejos por temporadas","MIN PET GEO MET MEC ELE IQ"],
+ ["Un empleo estable y seguro","ENF CON EDU MED OBS FAR"],
+ ["Tener mi propio negocio o consultorio","ODO ADM ARQ NUT DER AGP AGI MKT VET"],
+ ["Trabajar desde casa o para el extranjero","SIS MKT MAT"],
+ ["Quedarme a vivir en Cusco ciudad","TUR ARQE ADM CON DER PSI EDU ARQ COM"],
+ ["Trabajar en el campo y la naturaleza","AGR AGT FOR ZOO GEO BIO AMB"],
+ ["Oficina con horario fijo","CON ECO FIN IND ADM PSI"],
+ ["Días variados, sin rutina","COM MKT TUR VET CIV"]]}
+];
+let paso=0,sel=IK.map(()=>new Set());
+function ikPaso(){
+  const s=IK[paso];
+  $("#ik").innerHTML=`<button class="back" data-x>✕ Cerrar test</button><h2>${s.t}</h2>
+  <div class="prog"><i style="width:${(paso+1)*25}%"></i></div>
+  <p><b>${paso+1}/4.</b> ${s.p} <span class="vacio">Elige hasta 3.</span></p>
+  <div class="opts">${s.o.map((o,j)=>`<button class="opt ${sel[paso].has(j)?"on":""}" data-o="${j}">${o[0]}</button>`).join("")}</div>
+  <div class="nav"><button class="sec2" data-prev ${paso?"":"disabled"}>← Atrás</button>
+  <button data-next ${sel[paso].size?"":"disabled"}>${paso<3?"Siguiente →":"Ver mis carreras"}</button></div>`;
+}
+function ikRes(){
+  const pts={},dim={};
+  IK.forEach((s,d)=>sel[d].forEach(j=>s.o[j][1].split(" ").forEach(c=>{const n=K[c];pts[n]=(pts[n]||0)+1;(dim[n]=dim[n]||new Set()).add(d)})));
+  // Prioriza las carreras que tocan más círculos del Ikigai; luego, más coincidencias.
+  const top=Object.keys(pts).sort((a,b)=>dim[b].size-dim[a].size||pts[b]-pts[a]).slice(0,6);
+  const lbl=["Amas","Eres bueno","El mundo necesita","Te pagarían"];
+  $("#ik").innerHTML=`<button class="back" data-x>✕ Cerrar test</button><h2>Tu Ikigai</h2>
+  <p class="sub">Ikigai es la razón de ser: donde se cruzan lo que amas, lo que haces bien, lo que el mundo necesita y por lo que te pagarían.</p>
+  <div class="cuad">${IK.map((s,d)=>`<div><b>${s.t}</b>${[...sel[d]].map(j=>s.o[j][0]).join(" · ")}</div>`).join("")}</div>
+  <h3>Carreras que más se acercan a tu Ikigai</h3>
+  <div class="rec">${top.map(n=>`<button class="item" data-i="${C.findIndex(c=>c.n===n)}"><b>${n}</b>
+   <small>${C.find(c=>c.n===n).u.join(" · ")}</small>
+   <div class="dims">${lbl.map((l,d)=>`<span class="${dim[n].has(d)?"":"no"}">${l}</span>`).join("")}</div></button>`).join("")}</div>
+  <p class="cta">Toca una carrera para ver cómo será tu vida si la estudias. Este test es una guía para explorar, no una decisión: conversa el resultado con tu familia o un orientador.</p>
+  <div class="nav"><button class="sec2" data-again>Volver a hacer el test</button></div>`;
+}
+$("#ikgo").onclick=()=>{paso=0;sel=IK.map(()=>new Set());ikPaso();$("#ik").hidden=false;$("#det").hidden=true;$("#ik").scrollIntoView({behavior:"smooth"})};
+$("#ik").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.x!==undefined){$("#ik").hidden=true;return}
+  if(b.dataset.o!==undefined){const j=+b.dataset.o,s=sel[paso];if(s.has(j))s.delete(j);else if(s.size<3)s.add(j);ikPaso();return}
+  if(b.dataset.prev!==undefined){paso--;ikPaso();return}
+  if(b.dataset.next!==undefined){if(paso<3){paso++;ikPaso()}else ikRes();$("#ik").scrollIntoView({behavior:"smooth"});return}
+  if(b.dataset.again!==undefined){$("#ikgo").click();return}
+  if(b.dataset.i!==undefined)show(+b.dataset.i);
+};
+</script>
+</body>
+</html>
